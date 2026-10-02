@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "GiftSwap" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="/">GiftSwap</a>
+        <nav class="site-nav">
+          <a href="/">Sell a gift card</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <% if notice %>
+        <div class="flash flash--notice"><%= notice %></div>
+      <% end %>
+      <% if alert %>
+        <div class="flash flash--alert"><%= alert %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>&copy; <%= Time.current.year %> GiftSwap &mdash; Turn unused gift cards into cash.</p>
+      </div>
+    </footer>
+  </body>
+</html>

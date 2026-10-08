@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  merchant: one
+  balance_cents: 1
+  offer_cents: 1
+  seller_name: MyString
+  seller_email: MyString
+  status: MyString
+
+two:
+  merchant: two
+  balance_cents: 1
+  offer_cents: 1
+  seller_name: MyString
+  seller_email: MyString
+  status: MyString

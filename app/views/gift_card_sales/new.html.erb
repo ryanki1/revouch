@@ -1,0 +1,144 @@
+<%= turbo_frame_tag "gift_card_sale_flow" do %>
+  <section class="card" data-confirm-modal-offer-value="<%= @offer_cents %>">
+    <h1>Sell your gift card</h1>
+
+    <% if @step == "merchant" %>
+      <%= form_with url: root_path, method: :get, data: { turbo_frame: "gift_card_sale_flow" } do %>
+        <div class="field">
+          <label for="merchant_query">Search merchants</label>
+          <%= text_field_tag :merchant_query,
+                            @merchant_query,
+                            placeholder: "Search by merchant name",
+                            autocomplete: "off",
+                            oninput: "const query = this.value.trim().toLowerCase(); document.querySelectorAll('[data-merchant-name]').forEach((option) => { const name = option.dataset.merchantName.toLowerCase(); option.style.display = query && !name.includes(query) ? 'none' : ''; });" %>
+        </div>
+      <% end %>
+
+      <%= form_with url: root_path, method: :get, data: { turbo_frame: "gift_card_sale_flow" } do %>
+        <%= hidden_field_tag :step, "value" %>
+        <%= hidden_field_tag :merchant_query, @merchant_query %>
+
+        <div class="merchant-list">
+          <% filtered_merchants = @active_merchants.select { |merchant| @merchant_query.blank? || merchant.name.downcase.include?(@merchant_query.downcase) } %>
+
+          <% if filtered_merchants.any? %>
+            <% filtered_merchants.each do |merchant| %>
+              <label class="merchant-option" data-merchant-name="<%= merchant.name %>">
+                <%= radio_button_tag :merchant_id, merchant.id, @merchant == merchant %>
+                <span>
+                  <strong><%= merchant.name %></strong><br>
+                  <small>We buy at <%= number_to_percentage(merchant.offer_rate * 100, precision: 0) %></small>
+                </span>
+              </label>
+            <% end %>
+          <% else %>
+            <p class="empty-state">No merchants match your search.</p>
+          <% end %>
+        </div>
+
+        <div class="actions">
+          <%= submit_tag "Continue", class: "btn btn--primary" %>
+        </div>
+      <% end %>
+
+    <% elsif @step == "value" %>
+      <% if @merchant.present? %>
+        <div data-controller="offer-calculator"
+             data-offer-calculator-offer-rate-value="<%= @merchant.offer_rate %>"
+             data-action="input->offer-calculator#update change->offer-calculator#update">
+        <%= form_with url: root_path, method: :get, data: { turbo_frame: "gift_card_sale_flow" } do %>
+          <%= hidden_field_tag :merchant_id, @merchant.id %>
+          <%= hidden_field_tag :step, "details" %>
+
+          <div class="field">
+            <label for="balance_cents">Current value</label>
+            <%= number_field_tag :balance_cents,
+                                 @balance_cents,
+                                 min: GiftCardSale::BALANCE_MIN_CENTS,
+                                 max: GiftCardSale::BALANCE_MAX_CENTS,
+                                 step: 1,
+                                 data: { offer_calculator_target: "input" } %>
+          </div>
+
+          <% if @balance_cents.to_i > 0 %>
+            <div class="offer-preview" data-controller="offer-summary">
+              <strong>Offer:</strong>
+              <span data-offer-summary-target="amount" data-amount="<%= @offer_cents.to_i %>">
+                <%= number_to_currency(@offer_cents.to_f / 100, unit: "£", precision: 2) %>
+              </span>
+            </div>
+          <% else %>
+            <div class="offer-preview" data-controller="offer-summary">
+              <strong>Offer:</strong>
+              <span data-offer-summary-target="amount" data-amount="0">£0.00</span>
+            </div>
+          <% end %>
+
+          <div class="actions">
+            <%= submit_tag "Continue", class: "btn btn--primary" %>
+          </div>
+
+        <% end %>
+        </div>
+      <% else %>
+        <p>Please choose a merchant first.</p>
+        <%= link_to "Back", root_path, class: "btn btn--secondary" %>
+      <% end %>
+
+    <% else %>
+      <% if @merchant.present? %>
+        <%= form_with model: @sale, url: gift_card_sales_path, data: { turbo_frame: "gift_card_sale_flow", controller: "confirm-modal", confirm_modal_offer_value: @offer_cents } do |form| %>
+          <%= form.hidden_field :merchant_id, value: @merchant.id %>
+          <%= form.hidden_field :balance_cents, value: @balance_cents %>
+          <%= form.hidden_field :status, value: "submitted" %>
+
+          <div class="summary-box">
+            <p><strong>Merchant:</strong> <%= @merchant.name %></p>
+            <p><strong>Current value:</strong> <%= number_to_currency(@balance_cents.to_f / 100, unit: "£", precision: 2) %></p>
+            <p><strong>Offer:</strong> <%= number_to_currency(@offer_cents.to_f / 100, unit: "£", precision: 2) %></p>
+          </div>
+
+          <% if @sale.errors.any? %>
+            <div class="field-error">
+              <% @sale.errors.each do |error| %>
+                <p><%= error.message %></p>
+              <% end %>
+            </div>
+          <% end %>
+
+          <div class="field">
+            <%= form.label :seller_name, "Your name" %>
+            <%= form.text_field :seller_name, required: true %>
+          </div>
+
+          <div class="field">
+            <%= form.label :seller_email, "Your email" %>
+            <%= form.email_field :seller_email,
+                                 required: true,
+                                 data: { action: "input->confirm-modal#validateEmail change->confirm-modal#validateEmail" } %>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary" data-action="click->confirm-modal#open">
+              Confirm submission
+            </button>
+          </div>
+
+          <div class="modal-backdrop" data-confirm-modal-target="dialog" hidden>
+            <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-sale-title">
+              <h2 id="confirm-sale-title">Confirm sale</h2>
+              <p data-confirm-modal-target="message"></p>
+              <div class="modal-actions">
+                <button type="button" class="btn btn--secondary" data-action="click->confirm-modal#close">Cancel</button>
+                <button type="submit" class="btn btn--primary">Confirm</button>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <p>Please choose a merchant first.</p>
+        <%= link_to "Back", root_path, class: "btn btn--secondary" %>
+      <% end %>
+    <% end %>
+  </section>
+<% end %>

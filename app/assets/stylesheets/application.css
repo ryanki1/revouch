@@ -66,7 +66,16 @@ a:hover { text-decoration: underline; }
   background: #d4edda;
   color: #155724;
   border: 1px solid #c3e6cb;
+  animation: flash-notice-dismiss 0.5s ease 10s forwards;
 }
+
+@keyframes flash-notice-dismiss {
+  to {
+    opacity: 0;
+    display: none;
+  }
+}
+
 .flash--alert {
   background: #f8d7da;
   color: #721c24;
@@ -146,8 +155,87 @@ a:hover { text-decoration: underline; }
   border-color: #2c6e49;
   box-shadow: 0 0 0 2px rgba(44,110,73,0.15);
 }
+
+.merchant-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.merchant-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #dfe5df;
+  border-radius: 6px;
+  background: #fafaf8;
+  cursor: pointer;
+}
+
+.merchant-option input[type="radio"] {
+  margin-top: 0.25rem;
+  accent-color: #2c6e49;
+}
+
+.merchant-option span {
+  display: block;
+  line-height: 1.4;
+}
+
+.merchant-option small {
+  color: #5f665f;
+}
+
 .field-error {
   color: #721c24;
   font-size: 0.8rem;
   margin-top: 0.25rem;
+}
+
+.offer-preview {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  margin: 0.5rem 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  background: #f3f8f5;
+  color: #214f39;
+  font-weight: 600;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(21, 23, 26, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 10;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: min(100%, 420px);
+  background: #fff;
+  border-radius: 8px;
+  padding: 1.25rem;
+  border: 1px solid #dfe5df;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.12);
+}
+
+.modal-card h2 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
 }

@@ -3,11 +3,16 @@ class GiftCardSale < ApplicationRecord
 
   BALANCE_MIN_CENTS = 500   # £5
   BALANCE_MAX_CENTS = 50_000 # £500
+  VALID_EMAIL_REGEX = /\A[A-Za-z0-9._%+\-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\z/
 
   validates :seller_name, presence: { message: "Name is required" }
   validates :seller_email,
             presence: { message: "Email is required" },
-            format: { with: URI::MailTo::EMAIL_REGEXP, message: "must be a valid email address" }
+            format: {
+              with: VALID_EMAIL_REGEX,
+              message: "must be a valid email address",
+              unless: ->(sale) { sale.seller_email.blank? }
+            }
   validates :balance_cents,
             presence: true,
             numericality: {

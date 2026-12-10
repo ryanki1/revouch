@@ -239,3 +239,117 @@ a:hover { text-decoration: underline; }
   gap: 0.75rem;
   margin-top: 1rem;
 }
+
+/* Account */
+.account-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.account-header {
+  margin-bottom: 1.5rem;
+}
+
+.account-header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 0.15rem;
+}
+
+.account-header__sub {
+  color: #6b7280;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.account-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.account-group-tile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  background: #fff;
+  border: 2px solid #692686;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #1a1a1a;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.account-group-tile:hover {
+  background: #f9f0ff;
+  border-color: #EC008C;
+  text-decoration: none;
+}
+
+.account-group-tile__icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.account-group-tile__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.account-group-tile__body strong {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #692686;
+}
+
+.account-group-tile__body span {
+  font-size: 0.8rem;
+  color: #1999AD;
+}
+
+.account-group-tile__arrow {
+  font-size: 1.5rem;
+  color: #692686;
+  font-weight: 300;
+  flex-shrink: 0;
+}
+
+.account-group-tile:hover .account-group-tile__arrow {
+  color: #EC008C;
+}
+
+.account-danger {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1.5rem;
+}
+
+.account-danger h2 {
+  color: #EC008C;
+  font-size: 1rem;
+  margin: 0 0 0.4rem;
+}
+
+.account-danger p {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0 0 0.75rem;
+}
+
+.btn--danger {
+  background: #EC008C;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn--danger:hover {
+  background: #692686;
+}

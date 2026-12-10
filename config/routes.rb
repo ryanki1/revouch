@@ -6,4 +6,6 @@ Rails.application.routes.draw do
   end
 
   root "gift_card_sales#new"
+
+  get "accounts", to: "accounts#show", as: :account
 end

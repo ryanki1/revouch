@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title><%= content_for(:title) || "GiftSwap" %></title>
+    <title><%= content_for(:title) || "Re-vouch" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -13,7 +13,7 @@
   <body>
     <header class="site-header">
       <div class="site-header__inner">
-        <a class="site-header__logo" href="/">GiftSwap</a>
+        <a class="site-header__logo" href="/">Re-vouch</a>
         <nav class="site-nav">
           <a href="/">Sell a gift card</a>
           <%= link_to "My Account", account_path %>
@@ -34,7 +34,7 @@
 
     <footer class="site-footer">
       <div class="site-footer__inner">
-        <p>&copy; <%= Time.current.year %> GiftSwap &mdash; Turn unused gift cards into cash.</p>
+        <p>&copy; <%= Time.current.year %> Re-vouch &mdash; Re-turn gift cards for cash.</p>
       </div>
     </footer>
   </body>

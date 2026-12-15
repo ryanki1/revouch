@@ -1,0 +1,168 @@
+<% content_for :title, "Messaging — My Account" %>
+
+<div class="account-page">
+
+  <div class="account-header">
+    <%= link_to accounts_root_path, class: "account-back-link" do %>
+      ‹ My Account
+    <% end %>
+    <h1>Messaging</h1>
+    <p class="account-header__sub">Email, notifications, promotions</p>
+  </div>
+
+  <%# Section 1: Email address %>
+  <div class="messaging-panel">
+    <div class="messaging-panel__header">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/>
+      </svg>
+      Email address
+    </div>
+    <div class="messaging-panel__body">
+      <p class="messaging-panel__description">
+        Your confirmed email address. If you change it, you will receive a verification
+        email at the new address before it becomes active.
+      </p>
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input class="form-control" type="email" id="email" name="email" value="kieran@example.com" />
+      </div>
+      <div class="messaging-panel__actions">
+        <button class="btn btn-primary">Save</button>
+        <button class="btn btn-default">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <%# Section 2: Gift card notifications %>
+  <div class="messaging-panel">
+    <div class="messaging-panel__header">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      Gift card notifications
+    </div>
+    <div class="messaging-panel__body">
+      <p class="messaging-panel__description">
+        Get an email when a gift card matching your conditions is added.
+        Notification emails are sent out daily at midday.
+      </p>
+
+      <ul class="notification-list">
+        <li class="notification-list__item">
+          <span class="notification-list__check">✓</span>
+          <span class="notification-list__text">
+            Every time for any <strong>Next</strong> gift card — exact value £50.00
+          </span>
+          <button type="button" class="btn btn-xs btn-icon cy-btn-danger-outline" aria-label="Delete notification">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="3,6 5,6 21,6"/><path d="M19,6l-1,14H6L5,6"/><path d="M10,11v6"/><path d="M14,11v6"/><path d="M9,6V4h6v2"/>
+            </svg>
+          </button>
+        </li>
+        <li class="notification-list__item">
+          <span class="notification-list__check">✓</span>
+          <span class="notification-list__text">
+            Every time for any <strong>WHSmith</strong> gift card — £25.00 to £50.00
+          </span>
+          <button type="button" class="btn btn-xs btn-icon cy-btn-danger-outline" aria-label="Delete notification">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="3,6 5,6 21,6"/><path d="M19,6l-1,14H6L5,6"/><path d="M10,11v6"/><path d="M14,11v6"/><path d="M9,6V4h6v2"/>
+            </svg>
+          </button>
+        </li>
+        <li class="notification-list__item">
+          <span class="notification-list__check">✓</span>
+          <span class="notification-list__text">
+            One time for any <strong>Marks &amp; Spencer</strong> gift card — exact value £50.00
+          </span>
+          <button type="button" class="btn btn-xs btn-icon cy-btn-danger-outline" aria-label="Delete notification">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="3,6 5,6 21,6"/><path d="M19,6l-1,14H6L5,6"/><path d="M10,11v6"/><path d="M14,11v6"/><path d="M9,6V4h6v2"/>
+            </svg>
+          </button>
+        </li>
+      </ul>
+
+      <div class="notification-form" data-controller="value-range">
+        <div class="form-group">
+          <label for="shop">Shop</label>
+          <select class="form-control" id="shop" name="shop">
+            <option value="">Select a shop…</option>
+            <option>Next</option>
+            <option>WHSmith</option>
+            <option>Marks &amp; Spencer</option>
+            <option>Costa Coffee</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="value_type">Value</label>
+          <select class="form-control" id="value_type" name="value_type" data-action="change->value-range#toggle">
+            <option>Any value</option>
+            <option>Exact value</option>
+            <option>Value range</option>
+          </select>
+        </div>
+        <div class="form-group" data-value-range-target="exactField" hidden>
+          <div class="input-group">
+            <span class="input-group-addon">£</span>
+            <input class="form-control" type="text" inputmode="numeric" pattern="[0-9]*" name="value_exact" placeholder="0" aria-label="Exact value in pounds" />
+          </div>
+        </div>
+        <div class="form-group" data-value-range-target="rangeFields" hidden>
+          <div class="notification-form__range-inputs">
+            <div class="input-group">
+              <span class="input-group-addon">£</span>
+              <input class="form-control" type="text" inputmode="numeric" pattern="[0-9]*" name="value_min" placeholder="0" aria-label="Minimum value in pounds" />
+            </div>
+            <div class="input-group">
+              <span class="input-group-addon">£</span>
+              <input class="form-control" type="text" inputmode="numeric" pattern="[0-9]*" name="value_max" placeholder="0" aria-label="Maximum value in pounds" />
+            </div>
+          </div>
+        </div>
+        <div class="checkbox">
+          <label>
+            <input type="checkbox" name="once" />
+            Once only
+          </label>
+        </div>
+      </div>
+      <div class="messaging-panel__actions">
+        <button class="btn btn-primary">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <%# Section 3: Communications %>
+  <div class="messaging-panel">
+    <div class="messaging-panel__header">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      Communications
+    </div>
+    <div class="messaging-panel__body">
+      <p class="messaging-panel__description">
+        Choose which promotional and informational emails you receive from Re-vouch.
+      </p>
+      <div class="checkbox">
+        <label>
+          <input type="checkbox" name="special_offers" checked />
+          Newsletter and Special Offers
+        </label>
+      </div>
+      <div class="checkbox">
+        <label>
+          <input type="checkbox" name="informational" checked />
+          Informational
+        </label>
+      </div>
+      <div class="messaging-panel__actions">
+        <button class="btn btn-primary">Save</button>
+        <button class="btn btn-default">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -7,5 +7,8 @@ Rails.application.routes.draw do
 
   root "gift_card_sales#new"
 
-  get "accounts", to: "accounts#show", as: :account
+  scope "accounts", as: :accounts do
+    get "/",         to: "accounts#show",      as: :root
+    get "messaging", to: "accounts#messaging", as: :messaging
+  end
 end

@@ -1,0 +1,490 @@
+/* ==========================================================================
+   Cardyard / Re-vouch – Theme
+   Works in two setups with the SAME markup (Bootstrap 3 class names):
+   - Cardyard:  bootstrap.min.css → sky-forms.css → application.css
+                → fontawesome → tokens.css → theme.css  (theme.css LAST)
+   - Re-vouch:  tokens.css → theme.css  (no Bootstrap needed – section 0b
+                supplies the few base rules Bootstrap would otherwise give)
+   Uses only tokens from tokens.css – no hard-coded colours below this line.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   0. Root reset
+   Bootstrap 3 sets html { font-size: 10px }. Reset to the browser default so
+   1rem = 16px and the user's font-size setting is respected.
+   BEFORE shipping: grep application.css / sky-forms.css for "rem" – any hits
+   grow by ×1.6 after this reset and must be adjusted.
+   -------------------------------------------------------------------------- */
+html { font-size: 100%; }
+
+
+/* --------------------------------------------------------------------------
+   0b. Standalone base (for pages WITHOUT bootstrap.min.css, e.g. Re-vouch)
+   Same values Bootstrap 3 uses, so in Cardyard these rules change nothing.
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+.form-control {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+}
+
+/* :where() = zero specificity, so any button variant (.btn-info …) still wins */
+:where(.btn) {
+  border-style: solid;
+  border-color: transparent;
+  font-family: inherit;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+}
+.btn:disabled, .btn.disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; transform: none; }
+
+.input-group {
+  position: relative;
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+}
+.input-group .form-control,
+.input-group-addon {
+  display: table-cell;
+  vertical-align: middle;
+}
+.input-group .form-control { position: relative; z-index: 2; width: 100%; margin-bottom: 0; }
+.input-group-addon { width: 1%; white-space: nowrap; text-align: center; }
+.input-group-addon:first-child { border-right: 0; }
+.input-group-addon:last-child  { border-left: 0; }
+.input-group .form-control:not(:first-child):not(:last-child) { border-radius: 0; }
+
+.form-group { margin-bottom: var(--cy-space-4); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   1. Base
+   -------------------------------------------------------------------------- */
+body {
+  font-family: var(--cy-font);
+  font-size: var(--cy-text-base);
+  line-height: var(--cy-leading);
+  color: var(--cy-ink);
+  background: var(--cy-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--cy-font);
+  font-weight: var(--cy-weight-black);
+  line-height: var(--cy-leading-tight);
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+h1, .h1 { font-size: var(--cy-text-h1); }
+h2, .h2 { font-size: var(--cy-text-h2); }
+h3, .h3 { font-size: var(--cy-text-h3); }
+
+a { color: var(--cy-brand); font-weight: var(--cy-weight-semibold); }
+a:hover, a:focus { color: var(--cy-brand-hover); }
+
+.text-muted { color: var(--cy-muted); }
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: var(--cy-focus-outline);
+  outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Buttons
+   Hierarchy: action (magenta) = main CTA · brand (purple) = secondary
+   · outline = tertiary. Only ONE action button per view where possible.
+   -------------------------------------------------------------------------- */
+.btn {
+  min-height: var(--cy-control-h);
+  padding: 0 var(--cy-space-6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cy-space-2);
+  border-radius: var(--cy-radius-md);
+  border-width: 2px;
+  font-size: var(--cy-text-base);
+  font-weight: var(--cy-weight-bold);
+  line-height: 1.2;
+  white-space: normal;
+  transition: transform var(--cy-dur-fast) var(--cy-ease),
+              box-shadow var(--cy-dur-fast) var(--cy-ease),
+              background-color var(--cy-dur-fast) var(--cy-ease);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--cy-shadow); }
+.btn:active { transform: translateY(0); box-shadow: none; }
+
+/* Primary action */
+.btn-primary,
+.btn-success,
+.btn-base {                                    
+  background: var(--cy-action);
+  border-color: var(--cy-action);
+  color: var(--cy-action-ink);
+}
+.btn-primary:hover, .btn-primary:focus,
+.btn-success:hover, .btn-success:focus,
+.btn-base:hover, .btn-base:focus {
+  background: var(--cy-action-hover);
+  border-color: var(--cy-action-hover);
+  color: var(--cy-action-ink);
+}
+
+/* Secondary (brand) */
+.btn-b-black,                                  
+.btn-alt {                                     
+  background: var(--cy-brand);
+  border-color: var(--cy-brand);
+  color: var(--cy-brand-ink);
+}
+.btn-b-black:hover, .btn-b-black:focus,
+.btn-alt:hover, .btn-alt:focus {
+  background: var(--cy-brand-hover);
+  border-color: var(--cy-brand-hover);
+  color: var(--cy-brand-ink);
+}
+
+/* Tertiary (outline) */
+.btn-default,
+.btn-b-white {                                 
+  background: var(--cy-surface);
+  border-color: var(--cy-brand);
+  color: var(--cy-brand);
+}
+.btn-default:hover, .btn-default:focus,
+.btn-b-white:hover, .btn-b-white:focus {
+  background: var(--cy-brand-tint);
+  border-color: var(--cy-brand);
+  color: var(--cy-brand);
+}
+
+/* Destructive actions
+   Magenta (action) and red (danger) are close in hue – so danger must differ
+   in STYLE too, not only colour: outline + trash icon + explicit label.
+   - Trigger in lists/cards:  .btn .cy-btn-danger-outline  ("Delete card")
+   - Final confirm in dialog: .btn .btn-danger             ("Yes, delete card") */
+.cy-btn-danger-outline {
+  background: var(--cy-surface);
+  border-color: var(--cy-danger);
+  color: var(--cy-danger);
+}
+.cy-btn-danger-outline:hover,
+.cy-btn-danger-outline:focus {
+  background: var(--cy-danger-tint);
+  border-color: var(--cy-danger-hover);
+  color: var(--cy-danger-hover);
+}
+.btn-danger {
+  background: var(--cy-danger);
+  border-color: var(--cy-danger);
+  color: #FFFFFF;
+}
+.btn-danger:hover,
+.btn-danger:focus {
+  background: var(--cy-danger-hover);
+  border-color: var(--cy-danger-hover);
+  color: #FFFFFF;
+}
+.btn-danger:focus-visible,
+.cy-btn-danger-outline:focus-visible { outline-color: var(--cy-danger); }
+
+/* Sizes */
+.btn-lg { min-height: var(--cy-control-h-lg); padding: 0 var(--cy-space-8); }
+.btn-sm { min-height: 2.75rem; padding: 0 var(--cy-space-4); font-size: var(--cy-text-sm); } /* 44px: still touch-safe */
+.btn-xs { min-height: 2.25rem; padding: 0 var(--cy-space-3); font-size: var(--cy-text-xs); border-radius: var(--cy-radius-sm); }
+
+
+/* --------------------------------------------------------------------------
+   3. Forms & input add-ons (Bootstrap 3 .input-group)
+   -------------------------------------------------------------------------- */
+.form-control {
+  height: var(--cy-control-h);
+  padding: 0 var(--cy-space-3);
+  font-size: var(--cy-text-base);       /* ≥16px avoids iOS zoom on focus */
+  color: var(--cy-ink);
+  background: var(--cy-surface);
+  border: var(--cy-border-w) solid var(--cy-border-strong);
+  border-radius: var(--cy-radius-sm);
+  box-shadow: none;
+  transition: border-color var(--cy-dur-fast) var(--cy-ease),
+              box-shadow var(--cy-dur-fast) var(--cy-ease);
+}
+textarea.form-control { height: auto; padding: var(--cy-space-3); }
+.form-control::placeholder { color: var(--cy-muted); opacity: 1; }
+.form-control:focus {
+  border-color: var(--cy-brand);
+  box-shadow: var(--cy-focus-ring);
+  outline: none;
+}
+
+/* Select: own chevron instead of the native arrow (single-line selects only) */
+select.form-control:not([multiple]):not([size]) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 0.75rem;
+  background-image: var(--cy-chevron);
+  background-repeat: no-repeat;
+  background-position: right var(--cy-space-3) center;
+  background-size: 1.25rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+select.form-control:hover { border-color: var(--cy-brand); }
+/* "Select a shop…" placeholder option looks like a placeholder */
+select.form-control:has(option[value=""]:checked) { color: var(--cy-muted); }
+select.form-control option { color: var(--cy-ink); }
+
+.form-control:disabled,
+.form-control[readonly] {
+  background-color: var(--cy-canvas);
+  color: var(--cy-muted);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.form-control[aria-invalid="true"] { border-color: var(--cy-danger); }
+
+/* Optional: styleable dropdown list where supported (Chromium);
+   other browsers ignore this block and keep the chevron version above */
+@supports (appearance: base-select) {
+  select.form-control:not([multiple]):not([size]),
+  select.form-control:not([multiple]):not([size])::picker(select) {
+    appearance: base-select;
+  }
+  select.form-control:not([multiple]):not([size]) {
+    background-image: none;
+    display: flex;
+    align-items: center;
+  }
+  select.form-control::picker-icon { content: var(--cy-chevron); transition: rotate var(--cy-dur-fast); }
+  select.form-control:open::picker-icon { rotate: 180deg; }
+  select.form-control::picker(select) {
+    margin-top: var(--cy-space-1);
+    padding: var(--cy-space-1);
+    border: var(--cy-border-w) solid var(--cy-border-strong);
+    border-radius: var(--cy-radius-sm);
+    background: var(--cy-surface);
+    box-shadow: var(--cy-shadow);
+  }
+  select.form-control option { padding: 0.625rem var(--cy-space-3); border-radius: 0.375rem; }
+  select.form-control option:hover,
+  select.form-control option:focus-visible { background: var(--cy-brand-tint); }
+  select.form-control option:checked { font-weight: var(--cy-weight-bold); color: var(--cy-brand); }
+  select.form-control option::checkmark { color: var(--cy-brand); }
+}
+
+/* Checkboxes & radios: native, in brand colour */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--cy-brand);
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+}
+/* Bootstrap 3 markup: <div class="checkbox"><label><input type="checkbox"> Once only</label></div> */
+.checkbox label,
+.radio label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;           /* whole row = 44px touch target */
+  padding-left: 0;
+  font-weight: var(--cy-weight-semibold);
+  cursor: pointer;
+}
+.checkbox input[type="checkbox"],
+.radio input[type="radio"] { position: static; margin: 0; }
+
+.form-group > label,
+.control-label {
+  margin-bottom: var(--cy-space-2);
+  font-size: var(--cy-text-sm);
+  font-weight: var(--cy-weight-bold);
+  color: var(--cy-ink);
+}
+
+/* Add-on (icon or £ prefix) */
+.input-group-addon {
+  min-width: var(--cy-control-h);
+  padding: 0 var(--cy-space-3);
+  font-size: var(--cy-text-lg);
+  font-weight: var(--cy-weight-black);
+  color: var(--cy-brand);
+  background: var(--cy-canvas);
+  border: var(--cy-border-w) solid var(--cy-border-strong);
+  transition: background-color var(--cy-dur-fast) var(--cy-ease),
+              border-color var(--cy-dur-fast) var(--cy-ease);
+}
+.input-group-addon .fa-solid,
+.input-group-addon .fa-regular { font-size: 1.125rem; }
+
+/* Rounded outer corners, square inner corners */
+.input-group .form-control:first-child,
+.input-group-addon:first-child {
+  border-radius: var(--cy-radius-sm) 0 0 var(--cy-radius-sm);
+}
+.input-group .form-control:last-child,
+.input-group-addon:last-child {
+  border-radius: 0 var(--cy-radius-sm) var(--cy-radius-sm) 0;
+}
+
+/* Whole group lights up on focus – addon included */
+.input-group:focus-within .input-group-addon {
+  background: var(--cy-brand-tint);
+  border-color: var(--cy-brand);
+}
+.input-group:focus-within {
+  border-radius: var(--cy-radius-sm);
+  box-shadow: var(--cy-focus-ring);
+}
+.input-group:focus-within .form-control:focus { box-shadow: none; }
+
+/* Validation */
+.has-error .form-control,
+.has-error .input-group-addon { border-color: var(--cy-danger); }
+.has-error .help-block { color: var(--cy-danger); }
+
+
+/* --------------------------------------------------------------------------
+   4. Shop cards (gift-card "ticket" look) & badges
+   -------------------------------------------------------------------------- */
+.listing-image {                               
+  background: var(--cy-surface);
+  border-radius: var(--cy-radius);
+  box-shadow: var(--cy-shadow);
+  transition: transform var(--cy-dur) var(--cy-ease),
+              box-shadow var(--cy-dur) var(--cy-ease);
+}
+.listing-image:hover { transform: translateY(-3px); }
+
+/* Optional ticket perforation: add .cy-ticket-divider between card top and bottom */
+.cy-ticket-divider {
+  position: relative;
+  border-top: 2px dashed var(--cy-border);
+}
+.cy-ticket-divider::before,
+.cy-ticket-divider::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cy-canvas);   /* must match the section background */
+}
+.cy-ticket-divider::before { left: -10px; }
+.cy-ticket-divider::after  { right: -10px; }
+
+/* Discount badge – gold bookmark, dark text */
+.badge-corner,                                 
+.badge-corner-cy {                             
+  background: var(--cy-deal);
+  color: var(--cy-deal-ink);
+  font-weight: var(--cy-weight-black);
+  font-size: var(--cy-text-base);       /* 16px minimum – the % is the selling point */
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-align: center;
+  min-width: 3.375rem;                  /* 54px */
+  padding: var(--cy-space-2) var(--cy-space-2) 1.0625rem;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+}
+/* Optional two-line badge: <span class="badge-corner"><b class="cy-badge-num">19%</b><span class="cy-badge-unit">OFF</span></span> */
+.cy-badge-num  { display: block; font-size: 1.25rem; font-weight: var(--cy-weight-black); }
+.cy-badge-unit { display: block; font-size: 0.75rem; font-weight: var(--cy-weight-black); letter-spacing: 0.06em; margin-top: 0.1875rem; }
+
+/* Status pill (e.g. "Available", "Active") */
+.label-success,
+.cy-pill-positive {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cy-space-2);
+  padding: var(--cy-space-1) var(--cy-space-3);
+  border-radius: var(--cy-radius-pill);
+  background: var(--cy-tint);
+  color: var(--cy-positive);
+  font-weight: var(--cy-weight-bold);
+  font-size: var(--cy-text-xs);
+}
+
+/* Money amounts: colour + sign, never colour alone */
+.cy-amount-in  { color: var(--cy-positive); font-weight: var(--cy-weight-black); }
+.cy-amount-out { color: var(--cy-ink);      font-weight: var(--cy-weight-black); }
+
+
+/* --------------------------------------------------------------------------
+   5. Sections & panels (theme classes)
+   -------------------------------------------------------------------------- */
+.wp-section,                                   
+.slice {                                       
+  padding-top: var(--cy-space-18);
+  padding-bottom: var(--cy-space-18);
+}
+
+.bg-base {                                     
+  background: var(--cy-brand) !important;      /* drop !important if the theme doesn't force it */
+  color: var(--cy-brand-ink);
+}
+.c-dark { color: var(--cy-ink); }              
+
+.panel,
+.well {
+  background: var(--cy-surface);
+  border: 1px solid var(--cy-border);
+  border-radius: var(--cy-radius-lg);
+  box-shadow: var(--cy-shadow-sm);
+}
+
+/* Soft info panel (newsletter, hints) */
+.cy-panel-tint {
+  background: var(--cy-tint);
+  border-radius: var(--cy-radius-lg);
+  padding: var(--cy-space-8);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Breakpoints – em, not px (reliable with browser zoom)
+   48em = 768px (Bootstrap 3 "sm"), 62em = 992px ("md")
+   -------------------------------------------------------------------------- */
+@media (max-width: 47.99em) {
+  .wp-section, .slice {
+    padding-top: var(--cy-space-12);
+    padding-bottom: var(--cy-space-12);
+  }
+  .cy-panel-tint { padding: var(--cy-space-6); }
+  .btn-block-xs { width: 100%; }              /* full-width CTAs on phones */
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .btn:hover,
+  .listing-image:hover { transform: none; }
+}

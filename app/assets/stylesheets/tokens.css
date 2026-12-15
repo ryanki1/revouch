@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Cardyard – Design Tokens
+   Single source of truth. Load BEFORE theme.css, AFTER bootstrap + application.css.
+   Rule: every token is defined exactly once, in this one :root block.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colour roles (one job per colour) ---------- */
+  --cy-brand:          #692686; /* Structure: header, hero, headings. White on it 9.5:1 */
+  --cy-brand-hover:    #551E6D;
+  --cy-brand-tint:     #F1E9F6; /* Soft brand background (icon circles, active addon) */
+  --cy-brand-ink:      #FFFFFF;
+
+  --cy-action:         #D1007C; /* ONLY the main CTA (Sell / Buy / Continue). White on it 5.2:1 */
+  --cy-action-hover:   #B8006D;
+  --cy-action-ink:     #FFFFFF;
+
+  --cy-positive:       #127A8A; /* Teal for TEXT: money in, "Available". 5.0:1 on white */
+  --cy-positive-fill:  #1999AD; /* Teal for fills / icons / dots only, never body text */
+
+  --cy-tint:           #E6F7FB; /* Light blue, backgrounds only (panels, table heads) */
+
+  --cy-deal:           #E8B923; /* Gold, discount badges only – ALWAYS with --cy-ink text (9.0:1) */
+  --cy-deal-ink:       #2A1638;
+
+  --cy-danger:         #B42318; /* Errors, validation, destructive actions. White on it 6.5:1 */
+  --cy-danger-hover:   #912018; /* 8.7:1 */
+  --cy-danger-tint:    #FEF3F2; /* Soft hover background for outline delete buttons (danger text on it 6.1:1) */
+
+  /* ---------- Neutrals ---------- */
+  --cy-ink:            #2A1638; /* Body text (purple-black) */
+  --cy-muted:          #6E6378; /* Secondary text, 5.2:1 on canvas */
+  --cy-canvas:         #F6F4F9; /* Page background */
+  --cy-surface:        #FFFFFF; /* Cards, inputs */
+  --cy-border:         #E7E1EE; /* Dividers, card borders */
+  --cy-border-strong:  #8A7F96; /* Input borders – 3.8:1 on white (WCAG 1.4.11 needs ≥ 3:1) */
+
+  /* ---------- Spacing: 4-step grid (1rem = 16px) ---------- */
+  --cy-space-1:  0.25rem;  /*  4px */
+  --cy-space-2:  0.5rem;   /*  8px */
+  --cy-space-3:  0.75rem;  /* 12px */
+  --cy-space-4:  1rem;     /* 16px */
+  --cy-space-5:  1.25rem;  /* 20px */
+  --cy-space-6:  1.5rem;   /* 24px */
+  --cy-space-8:  2rem;     /* 32px */
+  --cy-space-12: 3rem;     /* 48px */
+  --cy-space-18: 4.5rem;   /* 72px – section spacing */
+
+  /* ---------- Typography ---------- */
+  --cy-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cy-weight-regular: 400;
+  --cy-weight-semibold: 600;
+  --cy-weight-bold: 700;
+  --cy-weight-black: 800;
+
+  --cy-text-xs:   0.8125rem; /* 13px */
+  --cy-text-sm:   0.875rem;  /* 14px */
+  --cy-text-base: 1rem;      /* 16px */
+  --cy-text-lg:   1.1875rem; /* 19px */
+  --cy-text-h3:   1.25rem;   /* 20px */
+  --cy-text-h2:   clamp(1.5rem, 1.2rem + 1.2vw, 2rem);   /* 24 → 32px */
+  --cy-text-h1:   clamp(2.5rem, 1.6rem + 3.6vw, 4rem);   /* 40 → 64px (hero) */
+  --cy-leading:   1.6;
+  --cy-leading-tight: 1.1;
+
+  /* ---------- Shape & depth (borders/shadows stay px on purpose) ---------- */
+  --cy-radius-sm:   0.625rem; /* 10px – inputs, small buttons */
+  --cy-radius-md:   0.75rem;  /* 12px – buttons */
+  --cy-radius:      1rem;     /* 16px – cards */
+  --cy-radius-lg:   1.25rem;  /* 20px – large panels */
+  --cy-radius-pill: 999px;
+
+  --cy-border-w:    1.5px;
+  --cy-shadow-sm:   0 1px 2px rgb(42 22 56 / 0.06);
+  --cy-shadow:      0 1px 2px rgb(42 22 56 / 0.06), 0 8px 24px rgb(42 22 56 / 0.08);
+  --cy-shadow-lg:   0 24px 48px rgb(20 8 30 / 0.28);
+  --cy-focus-ring:  0 0 0 4px rgb(105 38 134 / 0.14);
+  --cy-focus-outline: 3px solid var(--cy-action);
+
+  /* ---------- Controls ---------- */
+  --cy-control-h:    3rem;    /* 48px – inputs & buttons (≥ 44px touch target) */
+  --cy-control-h-lg: 3.25rem; /* 52px – hero CTAs */
+
+  /* ---------- Icons ---------- */
+  /* Select chevron. SVG in a data URL can't read CSS variables:
+     if --cy-brand changes, change %23692686 here too. */
+  --cy-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23692686' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  /* ---------- Motion ---------- */
+  --cy-ease:     cubic-bezier(0.2, 0.7, 0.2, 1);
+  --cy-dur-fast: 150ms;
+  --cy-dur:      200ms;
+}

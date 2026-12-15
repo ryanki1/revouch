@@ -17,14 +17,14 @@
       <div class="account-group-tile__arrow">›</div>
     </a>
 
-    <a href="#" class="account-group-tile">
+    <%= link_to accounts_messaging_path, class: "account-group-tile" do %>
       <div class="account-group-tile__icon">✉️</div>
       <div class="account-group-tile__body">
         <strong>Messaging</strong>
         <span>Email, notifications, promotions</span>
       </div>
       <div class="account-group-tile__arrow">›</div>
-    </a>
+    <% end %>
 
     <a href="#" class="account-group-tile">
       <div class="account-group-tile__icon">💳</div>

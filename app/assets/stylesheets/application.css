@@ -13,12 +13,12 @@ body {
   min-height: 100vh;
 }
 
-a { color: #2c6e49; text-decoration: none; }
+a { color: #692686; text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 /* Header */
 .site-header {
-  background: #2c6e49;
+  background: #692686;
   color: #fff;
   padding: 0 1.5rem;
 }
@@ -41,7 +41,7 @@ a:hover { text-decoration: underline; }
 .site-header__logo:hover { text-decoration: none; opacity: 0.85; }
 
 .site-nav a {
-  color: #d4edda;
+  color: #e0c8f0;
   font-size: 0.9rem;
 }
 .site-nav a:hover { color: #fff; text-decoration: none; }
@@ -109,26 +109,26 @@ a:hover { text-decoration: underline; }
 
 /* Buttons */
 .btn {
-  display: inline-block;
-  padding: 0.55rem 1.25rem;
-  border-radius: 4px;
-  font-size: 0.95rem;
-  font-weight: 600;
   cursor: pointer;
-  border: none;
+  border: 2px solid transparent;
+  font-family: inherit;
   text-align: center;
 }
+.btn:hover, .btn:focus { text-decoration: none; }
+.btn.btn-xs { padding: 0 var(--cy-space-2); }
+.btn-icon { padding: 0; min-width: 2.25rem; }
+.btn-icon svg { width: 1.25rem; height: 1.25rem; }
 .btn--primary {
-  background: #2c6e49;
+  background: #D1007C;
   color: #fff;
 }
-.btn--primary:hover { background: #245c3c; text-decoration: none; color: #fff; }
+.btn--primary:hover { background: #692686; text-decoration: none; color: #fff; }
 .btn--secondary {
   background: #fff;
-  color: #2c6e49;
-  border: 1px solid #2c6e49;
+  color: #692686;
+  border: 1px solid #692686;
 }
-.btn--secondary:hover { background: #f0f9f4; text-decoration: none; }
+.btn--secondary:hover { background: #f9f0ff; text-decoration: none; }
 
 /* Forms */
 .field {
@@ -152,8 +152,8 @@ a:hover { text-decoration: underline; }
 }
 .field input:focus {
   outline: none;
-  border-color: #2c6e49;
-  box-shadow: 0 0 0 2px rgba(44,110,73,0.15);
+  border-color: #692686;
+  box-shadow: 0 0 0 2px rgba(105,38,134,0.15);
 }
 
 .merchant-list {
@@ -175,7 +175,7 @@ a:hover { text-decoration: underline; }
 
 .merchant-option input[type="radio"] {
   margin-top: 0.25rem;
-  accent-color: #2c6e49;
+  accent-color: #692686;
 }
 
 .merchant-option span {
@@ -285,7 +285,7 @@ a:hover { text-decoration: underline; }
 
 .account-group-tile:hover {
   background: #f9f0ff;
-  border-color: #EC008C;
+  border-color: #D1007C;
   text-decoration: none;
 }
 
@@ -320,7 +320,7 @@ a:hover { text-decoration: underline; }
 }
 
 .account-group-tile:hover .account-group-tile__arrow {
-  color: #EC008C;
+  color: #D1007C;
 }
 
 .account-danger {
@@ -329,7 +329,7 @@ a:hover { text-decoration: underline; }
 }
 
 .account-danger h2 {
-  color: #EC008C;
+  color: #D1007C;
   font-size: 1rem;
   margin: 0 0 0.4rem;
 }
@@ -341,7 +341,7 @@ a:hover { text-decoration: underline; }
 }
 
 .btn--danger {
-  background: #EC008C;
+  background: #D1007C;
   color: #fff;
   border: none;
   padding: 0.5rem 1.2rem;
@@ -352,4 +352,133 @@ a:hover { text-decoration: underline; }
 
 .btn--danger:hover {
   background: #692686;
+}
+
+/* Account back link */
+.account-back-link {
+  display: inline-block;
+  color: #692686;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+.account-back-link:hover { color: #D1007C; text-decoration: none; }
+
+/* Messaging panels */
+.messaging-panel {
+  background: #fff;
+  border-radius: 1rem;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 4px rgba(105,38,134,0.08);
+}
+
+.messaging-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #692686;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.messaging-panel__body {
+  padding: 1rem;
+}
+
+.messaging-panel__description {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.messaging-panel__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* Notification list */
+.notification-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.notification-list__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.notification-list__check {
+  color: #1999AD;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.notification-list__text { flex: 1; }
+
+/* Notification add form */
+.notification-form {
+  border: 1px solid var(--cy-border);
+  border-radius: 0.5rem;
+  padding: var(--cy-space-3);
+  background: var(--cy-canvas);
+}
+
+.notification-form .form-group { margin-bottom: var(--cy-space-3); }
+.notification-form .form-group:last-child,
+.notification-form .checkbox:last-child { margin-bottom: 0; }
+
+.notification-form__range-inputs {
+  display: flex;
+  gap: var(--cy-space-2);
+}
+.notification-form__range-inputs .input-group { flex: 1; }
+
+/* Bootstrap-3-compatible base rules (Bootstrap itself is not loaded; theme.css only reskins) */
+.form-group { margin-bottom: var(--cy-space-4); }
+.form-control {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+}
+select.form-control {
+  appearance: none;
+  padding-right: 2.5rem;
+  background: var(--cy-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23692686' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6,9 12,15 18,9'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1rem;
+}
+
+.input-group { display: flex; width: 100%; }
+.input-group .form-control { flex: 1; min-width: 0; }
+.input-group-addon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.input-group-addon:first-child { border-right: 0; }
+.input-group .form-control:last-child { border-left-width: 0; }
+
+.checkbox { margin-bottom: var(--cy-space-1); }
+.checkbox label {
+  display: flex;
+  align-items: center;
+  gap: var(--cy-space-2);
+  min-height: 2.25rem;
+  font-size: var(--cy-text-sm);
+  font-weight: var(--cy-weight-regular);
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  accent-color: #692686;
 }

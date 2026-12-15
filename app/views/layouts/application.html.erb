@@ -6,7 +6,7 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= yield :head %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "fonts", "tokens", "theme", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
@@ -16,7 +16,7 @@
         <a class="site-header__logo" href="/">Re-vouch</a>
         <nav class="site-nav">
           <a href="/">Sell a gift card</a>
-          <%= link_to "My Account", account_path %>
+          <%= link_to "My Account", accounts_root_path %>
         </nav>
       </div>
     </header>

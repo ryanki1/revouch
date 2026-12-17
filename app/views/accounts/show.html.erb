@@ -14,7 +14,7 @@
         <strong>Personal</strong>
         <span>Name, address, date of birth, logins</span>
       </div>
-      <div class="account-group-tile__arrow">›</div>
+      <div class="account-group-tile__arrow"><%= render "shared/icon_chevron_right" %></div>
     </a>
 
     <%= link_to accounts_messaging_path, class: "account-group-tile" do %>
@@ -23,7 +23,7 @@
         <strong>Messaging</strong>
         <span>Email, notifications, promotions</span>
       </div>
-      <div class="account-group-tile__arrow">›</div>
+      <div class="account-group-tile__arrow"><%= render "shared/icon_chevron_right" %></div>
     <% end %>
 
     <a href="#" class="account-group-tile">
@@ -32,7 +32,7 @@
         <strong>Payment</strong>
         <span>Payment methods, sell &amp; buy history</span>
       </div>
-      <div class="account-group-tile__arrow">›</div>
+      <div class="account-group-tile__arrow"><%= render "shared/icon_chevron_right" %></div>
     </a>
 
   </div>
@@ -40,6 +40,6 @@
   <div class="account-danger">
     <h2>Cancel Account</h2>
     <p><strong>Warning:</strong> Cancelling your account is irreversible.</p>
-    <button class="btn btn--danger">Cancel my account</button>
+    <button type="button" class="btn cy-btn-danger-outline">Cancel my account</button>
   </div>
 </div>

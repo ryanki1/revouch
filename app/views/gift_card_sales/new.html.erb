@@ -4,11 +4,12 @@
 
     <% if @step == "merchant" %>
       <%= form_with url: root_path, method: :get, data: { turbo_frame: "gift_card_sale_flow" } do %>
-        <div class="field">
+        <div class="form-group">
           <label for="merchant_query">Search merchants</label>
           <%= text_field_tag :merchant_query,
                             @merchant_query,
                             placeholder: "Search by merchant name",
+                            class: "form-control",
                             autocomplete: "off",
                             oninput: "const query = this.value.trim().toLowerCase(); document.querySelectorAll('[data-merchant-name]').forEach((option) => { const name = option.dataset.merchantName.toLowerCase(); option.style.display = query && !name.includes(query) ? 'none' : ''; });" %>
         </div>
@@ -37,7 +38,7 @@
         </div>
 
         <div class="actions">
-          <%= submit_tag "Continue", class: "btn btn--primary" %>
+          <%= submit_tag "Continue", class: "btn btn-primary" %>
         </div>
       <% end %>
 
@@ -45,19 +46,27 @@
       <% if @merchant.present? %>
         <div data-controller="offer-calculator"
              data-offer-calculator-offer-rate-value="<%= @merchant.offer_rate %>"
+             data-offer-calculator-min-cents-value="<%= GiftCardSale::BALANCE_MIN_CENTS %>"
+             data-offer-calculator-max-cents-value="<%= GiftCardSale::BALANCE_MAX_CENTS %>"
              data-action="input->offer-calculator#update change->offer-calculator#update">
         <%= form_with url: root_path, method: :get, data: { turbo_frame: "gift_card_sale_flow" } do %>
           <%= hidden_field_tag :merchant_id, @merchant.id %>
           <%= hidden_field_tag :step, "details" %>
 
-          <div class="field">
-            <label for="balance_cents">Current value</label>
-            <%= number_field_tag :balance_cents,
-                                 @balance_cents,
-                                 min: GiftCardSale::BALANCE_MIN_CENTS,
-                                 max: GiftCardSale::BALANCE_MAX_CENTS,
-                                 step: 1,
+          <div class="form-group">
+            <label for="balance_pounds">Current value</label>
+            <div class="input-group">
+              <span class="input-group-addon">£</span>
+              <%= text_field_tag :balance_pounds,
+                                 (@balance_cents.to_i / 100 if @balance_cents.to_i > 0),
+                                 class: "form-control",
+                                 inputmode: "numeric",
+                                 pattern: "[0-9]*",
+                                 autocomplete: "off",
+                                 required: true,
                                  data: { offer_calculator_target: "input" } %>
+            </div>
+            <%= hidden_field_tag :balance_cents, @balance_cents, data: { offer_calculator_target: "cents" } %>
           </div>
 
           <% if @balance_cents.to_i > 0 %>
@@ -75,14 +84,14 @@
           <% end %>
 
           <div class="actions">
-            <%= submit_tag "Continue", class: "btn btn--primary" %>
+            <%= submit_tag "Continue", class: "btn btn-primary" %>
           </div>
 
         <% end %>
         </div>
       <% else %>
         <p>Please choose a merchant first.</p>
-        <%= link_to "Back", root_path, class: "btn btn--secondary" %>
+        <%= link_to "Back", root_path, class: "btn btn-default" %>
       <% end %>
 
     <% else %>
@@ -106,20 +115,21 @@
             </div>
           <% end %>
 
-          <div class="field">
+          <div class="form-group">
             <%= form.label :seller_name, "Your name" %>
-            <%= form.text_field :seller_name, required: true %>
+            <%= form.text_field :seller_name, required: true, class: "form-control" %>
           </div>
 
-          <div class="field">
+          <div class="form-group">
             <%= form.label :seller_email, "Your email" %>
             <%= form.email_field :seller_email,
                                  required: true,
+                                 class: "form-control",
                                  data: { action: "input->confirm-modal#validateEmail change->confirm-modal#validateEmail" } %>
           </div>
 
           <div class="actions">
-            <button type="button" class="btn btn--primary" data-action="click->confirm-modal#open">
+            <button type="button" class="btn btn-primary" data-action="click->confirm-modal#open">
               Confirm submission
             </button>
           </div>
@@ -129,15 +139,15 @@
               <h2 id="confirm-sale-title">Confirm sale</h2>
               <p data-confirm-modal-target="message"></p>
               <div class="modal-actions">
-                <button type="button" class="btn btn--secondary" data-action="click->confirm-modal#close">Cancel</button>
-                <button type="submit" class="btn btn--primary">Confirm</button>
+                <button type="button" class="btn btn-default" data-action="click->confirm-modal#close">Cancel</button>
+                <button type="submit" class="btn btn-primary">Confirm</button>
               </div>
             </div>
           </div>
         <% end %>
       <% else %>
         <p>Please choose a merchant first.</p>
-        <%= link_to "Back", root_path, class: "btn btn--secondary" %>
+        <%= link_to "Back", root_path, class: "btn btn-default" %>
       <% end %>
     <% end %>
   </section>

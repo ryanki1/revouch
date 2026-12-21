@@ -9,6 +9,13 @@ Rails.application.routes.draw do
 
   scope "accounts", as: :accounts do
     get "/",         to: "accounts#show",      as: :root
-    get "messaging", to: "accounts#messaging", as: :messaging
+
+    scope "messaging", as: :messaging do
+      get    "/",             to: "accounts#messaging",              as: :root
+      patch  "email",         to: "accounts#update_email",           as: :email
+      patch  "communications", to: "accounts#update_communications", as: :communications
+      post   "notifications", to: "accounts#create_notification",    as: :notifications
+      delete "notifications/:id", to: "accounts#destroy_notification", as: :notification
+    end
   end
 end

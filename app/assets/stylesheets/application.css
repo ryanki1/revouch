@@ -38,7 +38,7 @@ a:hover { text-decoration: underline; }
   color: var(--cy-brand-ink);
   letter-spacing: -0.02em;
 }
-.site-header__logo:hover { text-decoration: none; opacity: 0.85; }
+.site-header__logo:hover { text-decoration: none; color: var(--cy-brand-tint); }
 
 .site-nav a {
   color: var(--cy-brand-tint);

@@ -24,14 +24,16 @@
         Your confirmed email address. If you change it, you will receive a verification
         email at the new address before it becomes active.
       </p>
-      <div class="form-group">
-        <label for="email">Email address</label>
-        <input class="form-control" type="email" id="email" name="email" value="kieran@example.com" />
-      </div>
-      <div class="messaging-panel__actions">
-        <button class="btn btn-primary">Save</button>
-        <button class="btn btn-default">Cancel</button>
-      </div>
+      <%= form_with url: accounts_messaging_email_path, method: :patch do |f| %>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input class="form-control" type="email" id="email" name="email" value="<%= @current_user.email_address %>" />
+        </div>
+        <div class="messaging-panel__actions">
+          <%= f.submit "Save", class: "btn btn-primary" %>
+          <%= link_to "Cancel", accounts_messaging_root_path, class: "btn btn-default" %>
+        </div>
+      <% end %>
     </div>
   </div>
 
@@ -50,83 +52,83 @@
       </p>
 
       <ul class="notification-list">
-        <li class="notification-list__item">
-          <span class="notification-list__check">✓</span>
-          <span class="notification-list__text">
-            Every time for any <strong>Next</strong> gift card — exact value £50.00
-          </span>
-          <button type="button" class="btn btn-xs btn-icon cy-btn-danger-outline" aria-label="Delete notification">
-            <%= render "shared/icon_trash" %>
-          </button>
-        </li>
-        <li class="notification-list__item">
-          <span class="notification-list__check">✓</span>
-          <span class="notification-list__text">
-            Every time for any <strong>WHSmith</strong> gift card — £25.00 to £50.00
-          </span>
-          <button type="button" class="btn btn-xs btn-icon cy-btn-danger-outline" aria-label="Delete notification">
-            <%= render "shared/icon_trash" %>
-          </button>
-        </li>
-        <li class="notification-list__item">
-          <span class="notification-list__check">✓</span>
-          <span class="notification-list__text">
-            One time for any <strong>Marks &amp; Spencer</strong> gift card — exact value £50.00
-          </span>
-          <button type="button" class="btn btn-xs btn-icon cy-btn-danger-outline" aria-label="Delete notification">
-            <%= render "shared/icon_trash" %>
-          </button>
-        </li>
+        <% @notifications.each do |n| %>
+          <li class="notification-list__item">
+            <span class="notification-list__check">✓</span>
+            <span class="notification-list__text">
+              <% if n.once_only? %>One time<% else %>Every time<% end %>
+              for any <strong><%= n.merchant.name %></strong> gift card —
+              <% if n.value_any? %>
+                any value
+              <% elsif n.value_exact? %>
+                exact value £<%= "%.2f" % (n.exact_cents / 100.0) %>
+              <% elsif n.value_range? %>
+                £<%= "%.2f" % (n.min_cents / 100.0) %> to £<%= "%.2f" % (n.max_cents / 100.0) %>
+              <% end %>
+            </span>
+            <%= button_to accounts_messaging_notification_path(n),
+                method: :delete,
+                class: "btn btn-xs btn-icon cy-btn-danger-outline",
+                aria: { label: "Delete notification" } do %>
+              <%= render "shared/icon_trash" %>
+            <% end %>
+          </li>
+        <% end %>
       </ul>
 
-      <div class="notification-form" data-controller="value-range">
-        <div class="form-group">
-          <label for="shop">Shop</label>
-          <select class="form-control" id="shop" name="shop">
-            <option value="">Select a shop…</option>
-            <option>Next</option>
-            <option>WHSmith</option>
-            <option>Marks &amp; Spencer</option>
-            <option>Costa Coffee</option>
-            <option>Costa Coffee Extravaganza auf Oxford Street No. 10</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="value_type">Value</label>
-          <select class="form-control" id="value_type" name="value_type" data-action="change->value-range#toggle">
-            <option>Any value</option>
-            <option>Exact value</option>
-            <option>Value range</option>
-          </select>
-        </div>
-        <div class="form-group" data-value-range-target="exactField" hidden>
-          <div class="input-group">
-            <span class="input-group-addon">£</span>
-            <input class="form-control" type="text" inputmode="numeric" pattern="[0-9]*" name="value_exact" placeholder="0" aria-label="Exact value in pounds" />
+      <%= form_with url: accounts_messaging_notifications_path, method: :post, data: { controller: "value-range" } do |f| %>
+        <div class="notification-form">
+          <div class="form-group">
+            <label for="merchant_id">Shop</label>
+            <select class="form-control" id="merchant_id" name="merchant_id">
+              <option value="">Select a shop…</option>
+              <% @merchants.each do |m| %>
+                <option value="<%= m.id %>"><%= m.name %></option>
+              <% end %>
+            </select>
           </div>
-        </div>
-        <div class="form-group" data-value-range-target="rangeFields" hidden>
-          <div class="notification-form__range-inputs">
+          <div class="form-group">
+            <label for="value_mode">Value</label>
+            <select class="form-control" id="value_mode" name="value_mode" data-action="change->value-range#toggle">
+              <option value="any">Any value</option>
+              <option value="exact">Exact value</option>
+              <option value="range">Value range</option>
+            </select>
+          </div>
+          <div class="form-group" data-value-range-target="exactField" hidden>
             <div class="input-group">
               <span class="input-group-addon">£</span>
-              <input class="form-control" type="text" inputmode="numeric" pattern="[0-9]*" name="value_min" placeholder="0" aria-label="Minimum value in pounds" />
+              <input class="form-control" type="text" inputmode="numeric" name="exact_pounds" placeholder="0" aria-label="Exact value in pounds"
+                     data-value-range-target="exactPounds"
+                     data-action="input->value-range#convertExact" />
             </div>
-            <div class="input-group">
-              <span class="input-group-addon">£</span>
-              <input class="form-control" type="text" inputmode="numeric" pattern="[0-9]*" name="value_max" placeholder="0" aria-label="Maximum value in pounds" />
+            <input name="exact_cents" data-value-range-target="exactCents" type="hidden" />
+          </div>
+          <div class="form-group" data-value-range-target="rangeFields" hidden>
+            <div class="notification-form__range-inputs">
+              <div class="input-group">
+                <span class="input-group-addon">£</span>
+                <input class="form-control" type="text" inputmode="numeric" pattern="[0-9]*" name="min_pounds" data-value-range-target="rangeMinPounds" data-action="input->value-range#convertMinCents" placeholder="0" aria-label="Minimum value in pounds" />
+              </div>
+              <div class="input-group">
+                <span class="input-group-addon">£</span>
+                <input class="form-control" type="text" inputmode="numeric" pattern="[0-9]*" name="max_pounds" data-value-range-target="rangeMaxPounds" data-action="input->value-range#convertMaxCents" placeholder="0" aria-label="Maximum value in pounds" />
+              </div>
+              <input name="min_cents" data-value-range-target="rangeMinCents" type="hidden">
+              <input name="max_cents" data-value-range-target="rangeMaxCents" type="hidden">
             </div>
           </div>
+          <div class="checkbox">
+            <label>
+              <input type="checkbox" name="once_only" value="1" />
+              Once only
+            </label>
+          </div>
         </div>
-        <div class="checkbox">
-          <label>
-            <input type="checkbox" name="once" />
-            Once only
-          </label>
+        <div class="messaging-panel__actions">
+          <%= f.submit "Add", class: "btn btn-primary" %>
         </div>
-      </div>
-      <div class="messaging-panel__actions">
-        <button class="btn btn-primary">Add</button>
-      </div>
+      <% end %>
     </div>
   </div>
 
@@ -142,22 +144,24 @@
       <p class="messaging-panel__description">
         Choose which promotional and informational emails you receive from Re-vouch.
       </p>
-      <div class="checkbox">
-        <label>
-          <input type="checkbox" name="special_offers" checked />
-          Newsletter and Special Offers
-        </label>
-      </div>
-      <div class="checkbox">
-        <label>
-          <input type="checkbox" name="informational" checked />
-          Informational
-        </label>
-      </div>
-      <div class="messaging-panel__actions">
-        <button class="btn btn-primary">Save</button>
-        <button class="btn btn-default">Cancel</button>
-      </div>
+      <%= form_with url: accounts_messaging_communications_path, method: :patch do |f| %>
+        <div class="checkbox">
+          <label>
+            <input type="checkbox" name="newsletter_opt_in" value="1" <%= "checked" if @current_user.newsletter_opt_in %> />
+            Newsletter and Special Offers
+          </label>
+        </div>
+        <div class="checkbox">
+          <label>
+            <input type="checkbox" name="informational_opt_in" value="1" <%= "checked" if @current_user.informational_opt_in %> />
+            Informational
+          </label>
+        </div>
+        <div class="messaging-panel__actions">
+          <%= f.submit "Save", class: "btn btn-primary" %>
+          <%= link_to "Cancel", accounts_messaging_root_path, class: "btn btn-default" %>
+        </div>
+      <% end %>
     </div>
   </div>
 

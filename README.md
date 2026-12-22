@@ -1,17 +1,33 @@
 # Revouch
 
-A Rails application for managing gift card purchases for merchants.
+A design prototype showing how the selling journey and account pages could look and feel. The buyer side is not included and some account features are placeholders.
 
 ## Screenshots
 
+### See what you're selling and what you'll get
 <table>
   <tr>
     <th>Sell a gift card</th>
+    <th>Enter the balance</th>
+    <th>Check and confirm</th>
+    <th></th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/images/sell-gift-card.png" alt="Sell a gift card: merchant search and selection with buy rates" width="240"></td>
+    <td valign="top"><img src="docs/images/sell-your-gift-card-step-2.png" alt="Gift card ticket with balance field and offer" width="240"></td>
+    <td valign="top"><img src="docs/images/sell-your-gift-card-step-3.png" alt="Gift card ticket with balance, offer and contact details" width="240"></td>
+    <td></td>
+  </tr>
+</table>
+
+### My Account
+
+<table>
+  <tr>
     <th>My Account</th>
     <th>Messaging</th>
   </tr>
   <tr>
-    <td valign="top"><img src="docs/images/sell-gift-card.png" alt="Sell a gift card: merchant search and selection with buy rates" width="240"></td>
     <td valign="top"><img src="docs/images/my-account.png" alt="My Account: links to personal, messaging and payment settings" width="240"></td>
     <td valign="top"><img src="docs/images/messaging.png" alt="Messaging: email address, gift card notifications and communication preferences" width="240"></td>
   </tr>

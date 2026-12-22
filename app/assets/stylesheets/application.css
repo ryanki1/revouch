@@ -59,7 +59,7 @@ a:hover { text-decoration: underline; }
 /* Flash messages */
 .flash {
   padding: 0.75rem 1rem;
-  border-radius: 4px;
+  border-radius: var(--cy-radius-sm);
   margin-bottom: 1.25rem;
   font-size: 0.9rem;
 }
@@ -108,7 +108,7 @@ a:hover { text-decoration: underline; }
 .card {
   background: var(--cy-surface);
   border: 1px solid var(--cy-border);
-  border-radius: 6px;
+  border-radius: var(--cy-radius);
   padding: 1.75rem;
   margin-bottom: 1.5rem;
 }
@@ -133,7 +133,7 @@ a:hover { text-decoration: underline; }
   gap: 0.75rem;
   padding: 0.9rem 1rem;
   border: 1px solid var(--cy-border);
-  border-radius: 6px;
+  border-radius: var(--cy-radius-sm);
   background: var(--cy-canvas);
   cursor: pointer;
 }
@@ -263,7 +263,7 @@ a:hover { text-decoration: underline; }
   padding: 1rem 0.75rem;
   background: var(--cy-surface);
   border: 2px solid var(--cy-brand);
-  border-radius: 10px;
+  border-radius: var(--cy-radius-sm);
   text-decoration: none;
   color: var(--cy-ink);
   transition: background 0.15s, border-color 0.15s;
@@ -340,7 +340,7 @@ a:hover { text-decoration: underline; }
 /* Messaging panels */
 .messaging-panel {
   background: var(--cy-surface);
-  border-radius: 1rem;
+  border-radius: var(--cy-radius);
   overflow: hidden;
   margin-bottom: 1rem;
   box-shadow: var(--cy-shadow-sm);
@@ -403,7 +403,7 @@ a:hover { text-decoration: underline; }
 /* Notification add form */
 .notification-form {
   border: 1px solid var(--cy-border);
-  border-radius: 0.5rem;
+  border-radius: var(--cy-radius-sm);
   padding: var(--cy-space-3);
   background: var(--cy-canvas);
 }

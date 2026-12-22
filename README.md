@@ -23,7 +23,7 @@ A Rails application for managing gift card purchases for merchants.
 - **Rails** 8.1
 - **Database** SQLite3 (via solid_cache, solid_queue, solid_cable)
 - **Frontend** Hotwire (Turbo + Stimulus), Propshaft, Import Maps
-- **Deployment** Docker / Kamal
+- **Deployment** Docker
 
 ## Requirements
 

@@ -9,7 +9,7 @@
   <div class="account-groups">
 
     <a href="#" class="account-group-tile">
-      <div class="account-group-tile__icon">👤</div>
+      <div class="account-group-tile__icon"><%= render "shared/icon_user" %></div>
       <div class="account-group-tile__body">
         <strong>Personal</strong>
         <span>Name, address, date of birth, logins</span>
@@ -18,7 +18,7 @@
     </a>
 
     <%= link_to accounts_messaging_root_path, class: "account-group-tile" do %>
-      <div class="account-group-tile__icon">✉️</div>
+      <div class="account-group-tile__icon"><%= render "shared/icon_mail" %></div>
       <div class="account-group-tile__body">
         <strong>Messaging</strong>
         <span>Email, notifications, promotions</span>
@@ -27,7 +27,7 @@
     <% end %>
 
     <a href="#" class="account-group-tile">
-      <div class="account-group-tile__icon">💳</div>
+      <div class="account-group-tile__icon"><%= render "shared/icon_credit_card" %></div>
       <div class="account-group-tile__body">
         <strong>Payment</strong>
         <span>Payment methods, sell &amp; buy history</span>

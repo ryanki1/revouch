@@ -11,9 +11,9 @@ A Rails application for managing gift card purchases for merchants.
     <th>Messaging</th>
   </tr>
   <tr>
-    <td valign="top"><img src="docs/images/sell-gift-card.png" alt="Sell a gift card: merchant search and selection with buy rates" width="260"></td>
-    <td valign="top"><img src="docs/images/my-account.png" alt="My Account: links to personal, messaging and payment settings" width="260"></td>
-    <td valign="top"><img src="docs/images/messaging.png" alt="Messaging: email address, gift card notifications and communication preferences" width="412"></td>
+    <td valign="top"><img src="docs/images/sell-gift-card.png" alt="Sell a gift card: merchant search and selection with buy rates" width="240"></td>
+    <td valign="top"><img src="docs/images/my-account.png" alt="My Account: links to personal, messaging and payment settings" width="240"></td>
+    <td valign="top"><img src="docs/images/messaging.png" alt="Messaging: email address, gift card notifications and communication preferences" width="240"></td>
   </tr>
 </table>
 

@@ -161,12 +161,13 @@ a:hover { text-decoration: underline; }
 /* Gift card ticket */
 .gc-ticket {
   background: var(--cy-brand-tint);
-  border: var(--cy-border-w) solid var(--cy-border);
   border-radius: var(--cy-radius);
   overflow: hidden;
   margin-bottom: var(--cy-space-4);
 }
-.gc-ticket .cy-ticket-divider { background: var(--cy-surface); }
+.gc-ticket .cy-ticket-divider { border-top-color: var(--cy-border-strong); }
+.gc-ticket .cy-ticket-divider::before,
+.gc-ticket .cy-ticket-divider::after { background: var(--cy-surface); }
 .gc-ticket__top,
 .gc-ticket__bottom { padding: var(--cy-space-4); }
 .gc-ticket__merchant {
@@ -203,6 +204,7 @@ a:hover { text-decoration: underline; }
 
 .modal-card {
   width: min(100%, 420px);
+  color: var(--cy-ink);
   background: var(--cy-surface);
   border-radius: var(--cy-radius-sm);
   padding: 1.25rem;

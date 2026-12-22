@@ -61,9 +61,3 @@ docker build -t revouch .
 # Run the container
 docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name revouch revouch
 ```
-
-## Deploying with Kamal
-
-```bash
-kamal deploy
-```

@@ -10,13 +10,11 @@ A design prototype showing how the selling journey and account pages could look 
     <th>Sell a gift card</th>
     <th>Enter the balance</th>
     <th>Check and confirm</th>
-    <th></th>
   </tr>
   <tr>
     <td valign="top"><img src="docs/images/sell-gift-card.png" alt="Sell a gift card: merchant search and selection with buy rates" width="240"></td>
     <td valign="top"><img src="docs/images/sell-your-gift-card-step-2.png" alt="Gift card ticket with balance field and offer" width="240"></td>
     <td valign="top"><img src="docs/images/sell-your-gift-card-step-3.png" alt="Gift card ticket with balance, offer and contact details" width="240"></td>
-    <td></td>
   </tr>
 </table>
 

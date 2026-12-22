@@ -21,7 +21,7 @@ html { font-size: 100%; }
 
 /* --------------------------------------------------------------------------
    0b. Standalone base (for pages WITHOUT bootstrap.min.css, e.g. Re-vouch)
-   Same values Bootstrap 3 uses, so in Bootstrap 3 site these rules change nothing.
+   Same values Bootstrap 3 uses, so on a Bootstrap 3 site these rules change nothing.
    -------------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 

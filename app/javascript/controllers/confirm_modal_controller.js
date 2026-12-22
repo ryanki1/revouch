@@ -18,7 +18,7 @@ export default class extends Controller {
       minimumFractionDigits: 2
     }).format(this.offerValue / 100)
     this.messageTarget.textContent = `Are you sure you want to sell this gift card for ${formattedOffer}?`
-    this.dialogTarget.hidden = false
+    this.dialogTarget.showModal()
   }
 
   validateEmail() {
@@ -34,7 +34,7 @@ export default class extends Controller {
   }
 
   close() {
-    this.dialogTarget.hidden = true
+    this.dialogTarget.close()
   }
 
 }

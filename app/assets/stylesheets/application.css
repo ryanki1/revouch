@@ -100,6 +100,11 @@ a:hover { text-decoration: underline; }
 .site-footer p { margin: 0; }
 
 /* Card */
+.card h1 {
+  font-size: var(--cy-text-h2);
+  margin-bottom: var(--cy-space-4);
+}
+
 .card {
   background: var(--cy-surface);
   border: 1px solid var(--cy-border);
@@ -153,39 +158,60 @@ a:hover { text-decoration: underline; }
   margin-top: 0.25rem;
 }
 
-.offer-preview {
-  display: inline-flex;
-  gap: 0.35rem;
-  align-items: center;
-  margin: 0.5rem 0 1rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 4px;
-  background: var(--cy-tint);
-  color: var(--cy-ink);
+/* Gift card ticket */
+.gc-ticket {
+  background: var(--cy-brand-tint);
+  border: var(--cy-border-w) solid var(--cy-border);
+  border-radius: var(--cy-radius);
+  overflow: hidden;
+  margin-bottom: var(--cy-space-4);
+}
+.gc-ticket .cy-ticket-divider { background: var(--cy-surface); }
+.gc-ticket__top,
+.gc-ticket__bottom { padding: var(--cy-space-4); }
+.gc-ticket__merchant {
+  display: block;
+  color: var(--cy-brand);
+  font-size: 1rem;
+}
+.gc-ticket__label {
+  display: block;
+  color: var(--cy-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: var(--cy-space-1);
+}
+.gc-ticket__summary-row {
+  display: flex;
+  justify-content: space-between;
   font-weight: 600;
 }
 
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(21, 23, 26, 0.55);
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  z-index: 10;
+/* Offer preview */
+.offer-preview {
+  margin: 0 0 var(--cy-space-4);
 }
-
-.modal-backdrop[hidden] {
-  display: none;
+.gc-offer-label {
+  margin: 0 0 var(--cy-space-1);
+  color: var(--cy-muted);
+  font-size: 0.875rem;
+}
+.gc-offer-amount {
+  font-size: var(--cy-text-h2);
 }
 
 .modal-card {
   width: min(100%, 420px);
   background: var(--cy-surface);
-  border-radius: 8px;
+  border-radius: var(--cy-radius-sm);
   padding: 1.25rem;
   border: 1px solid var(--cy-border);
   box-shadow: var(--cy-shadow);
+}
+
+.modal-card::backdrop {
+  background: rgba(21, 23, 26, 0.55);
 }
 
 .modal-card h2 {

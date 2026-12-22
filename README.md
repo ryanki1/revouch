@@ -2,9 +2,24 @@
 
 A Rails application for managing gift card purchases for merchants.
 
+## Screenshots
+
+<table>
+  <tr>
+    <th>Sell a gift card</th>
+    <th>My Account</th>
+    <th>Messaging</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/images/sell-gift-card.png" alt="Sell a gift card: merchant search and selection with buy rates" width="260"></td>
+    <td valign="top"><img src="docs/images/my-account.png" alt="My Account: links to personal, messaging and payment settings" width="260"></td>
+    <td valign="top"><img src="docs/images/messaging.png" alt="Messaging: email address, gift card notifications and communication preferences" width="412"></td>
+  </tr>
+</table>
+
 ## Tech Stack
 
-- **Ruby** 3.3.6
+- **Ruby** 3.3.14
 - **Rails** 8.1
 - **Database** SQLite3 (via solid_cache, solid_queue, solid_cable)
 - **Frontend** Hotwire (Turbo + Stimulus), Propshaft, Import Maps
@@ -12,7 +27,7 @@ A Rails application for managing gift card purchases for merchants.
 
 ## Requirements
 
-- Ruby 3.3.6
+- Ruby 3.3.14
 - Bundler
 - SQLite3
 

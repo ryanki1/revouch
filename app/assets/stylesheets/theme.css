@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Cardyard / Re-vouch – Theme
+   Bootstrap 3 site / Re-vouch – Theme
    Works in two setups with the SAME markup (Bootstrap 3 class names):
-   - Cardyard:  bootstrap.min.css → sky-forms.css → application.css
+   - Bootstrap 3 site:  bootstrap.min.css → sky-forms.css → application.css
                 → fontawesome → tokens.css → theme.css  (theme.css LAST)
    - Re-vouch:  tokens.css → theme.css  (no Bootstrap needed – section 0b
                 supplies the few base rules Bootstrap would otherwise give)
@@ -21,7 +21,7 @@ html { font-size: 100%; }
 
 /* --------------------------------------------------------------------------
    0b. Standalone base (for pages WITHOUT bootstrap.min.css, e.g. Re-vouch)
-   Same values Bootstrap 3 uses, so in Cardyard these rules change nothing.
+   Same values Bootstrap 3 uses, so in Bootstrap 3 site these rules change nothing.
    -------------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 

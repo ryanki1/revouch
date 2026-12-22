@@ -40,6 +40,7 @@ a:hover { text-decoration: underline; }
 }
 .site-header__logo:hover { text-decoration: none; color: var(--cy-brand-tint); }
 
+.site-nav { display: flex; gap: 1.5rem; }
 .site-nav a {
   color: var(--cy-brand-tint);
   font-size: 0.9rem;

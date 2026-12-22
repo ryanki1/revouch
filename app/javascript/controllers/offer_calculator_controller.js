@@ -9,8 +9,8 @@ export default class extends Controller {
   }
 
   update() {
-    const pounds = Number.parseInt(this.inputTarget.value.replace(/\D/g, "") || "0", 10)
-    const balanceCents = Number.isFinite(pounds) ? pounds * 100 : 0
+    const pounds = parseFloat(this.inputTarget.value) || 0
+    const balanceCents = Number.isFinite(pounds) ? Math.round(pounds * 100) : 0
     const offerCents = Math.round(balanceCents * this.offerRateValue)
 
     this.centsTarget.value = balanceCents > 0 ? balanceCents : ""

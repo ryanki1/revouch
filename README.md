@@ -31,6 +31,12 @@ A design prototype showing how the selling journey and account pages could look 
   </tr>
 </table>
 
+### Colours and components
+
+Each colour has one job, so the main action always stands out.
+
+<img src="docs/images/colour-palette.png" alt="Colour roles with contrast ratios, plus buttons, inputs and badges" width="800">
+
 ## Tech Stack
 
 - **Ruby** 3.3.14
